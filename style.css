@@ -1,0 +1,184 @@
+/* ---------- Colours and fonts (change them here, they update on every page) ---------- */
+:root {
+    --ink: #12302f;
+    --teal: #1f7a74;
+    --mint: #eef7f4;
+    --sun: #f4c95d;
+    --white: #ffffff;
+    --muted: #4a6362;
+    --line: #d3e5e0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Nunito Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--ink);
+    background: var(--mint);
+}
+
+h1, h2 {
+    font-family: "Sora", "Nunito Sans", system-ui, sans-serif;
+    line-height: 1.25;
+}
+
+/* ---------- Header and navigation ---------- */
+header {
+    background: var(--ink);
+    color: var(--white);
+    padding: 2rem 1.5rem 1.25rem;
+}
+
+header h1 {
+    max-width: 860px;
+    margin: 0 auto 1rem;
+    font-size: clamp(1.7rem, 4vw, 2.3rem);
+}
+
+nav {
+    max-width: 860px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+nav a {
+    color: var(--white);
+    text-decoration: none;
+    padding: 0.35rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 999px;
+    transition: background 0.2s, color 0.2s;
+}
+
+nav a:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* The page you are currently on */
+nav a.active {
+    background: var(--sun);
+    border-color: var(--sun);
+    color: var(--ink);
+    font-weight: 700;
+}
+
+/* ---------- Main content ---------- */
+main {
+    max-width: 860px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+
+.card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 1.5rem 1.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.card h2 {
+    margin-top: 0;
+    padding-left: 0.75rem;
+    border-left: 5px solid var(--sun);
+    font-size: 1.35rem;
+}
+
+.card p:last-child,
+.card ul:last-child {
+    margin-bottom: 0;
+}
+
+/* ---------- Home page: welcome section with photo ---------- */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+.hero h2 {
+    font-size: clamp(1.5rem, 4vw, 1.9rem);
+}
+
+.avatar {
+    max-width: 100%;
+    height: auto;
+    border-radius: 16px;
+    border: 4px solid var(--sun);
+}
+
+/* ---------- Pill-shaped lists (skills and social links) ---------- */
+.chips {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.chips li {
+    background: var(--mint);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.25rem 1rem;
+}
+
+.chips a {
+    color: var(--teal);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.chips li:has(a):hover {
+    background: var(--teal);
+}
+
+.chips li:has(a):hover a {
+    color: var(--white);
+}
+
+/* ---------- Links, lists, footer ---------- */
+main a {
+    color: var(--teal);
+}
+
+.education {
+    padding-left: 1.25rem;
+}
+
+.education li {
+    margin-bottom: 0.4rem;
+}
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.9rem;
+    padding: 1.5rem 1rem 2.5rem;
+}
+
+/* Visible outline when using the keyboard */
+a:focus-visible {
+    outline: 3px solid var(--sun);
+    outline-offset: 2px;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 640px) {
+    .hero {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .card {
+        padding: 1.25rem;
+    }
+}
